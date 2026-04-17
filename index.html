@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>RectJS Framework</title>
+		<script src="RectJS.js"></script>
+		<script src="plugins/hello.js"></script>
+		<script type="text/javascript">
+		
+			RectJS(document).ready(function(){
+			
+				RectJS( '.rect-round' ).unmount().mount( '.rect-round' ).Hello();
+				
+				RectJS(  ).Hello( { data: "Hello Testing" }, function(){
+				
+					this.addEventListener('click', function(){
+					
+						console.log( this );
+						
+					});
+				
+				}).mount( '.rect-round' );
+				
+				RectJS( '.rect-round' ).mount( '.rect-round-1' ).Hello();
+				
+				RectJS( '.rect-round' ).click(function( ev ){
+				
+					console.log( this );
+				
+				});
+				
+				RectJS.Request( ).get('server.php', function( data ){
+				
+					console.log( data );
+					
+				}).success(function( data ){
+				
+					console.log( data );
+					
+				}).complete(function( data ){
+				
+					console.log( data );
+					
+				});
+			
+			});
+		
+		</script>
+	</head>
+	<body>
+		<div class="rect-round">Hello World</div>
+		<div class="rect-round-1">Hello World</div>
+	</body>
+</html> 
